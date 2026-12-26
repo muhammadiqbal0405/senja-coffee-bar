@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+:root {
+  color-scheme: light;
+
+  /* Senja palette */
+  --espresso: #2b1b14;
+  --espresso-deep: #1c110c;
+  --coffee: #6f4e37;
+  --caramel: #b8875b;
+  --latte: #cdb79e;
+  --cream: #f5efe6;
+  --milk: #fffcf7;
+
+  --radius: 1rem;
+
+  /* Semantic tokens */
+  --background: var(--milk);
+  --foreground: var(--espresso);
+  --card: var(--milk);
+  --card-foreground: var(--espresso);
+  --popover: var(--milk);
+  --popover-foreground: var(--espresso);
+  --primary: var(--espresso);
+  --primary-foreground: var(--milk);
+  --secondary: var(--cream);
+  --secondary-foreground: var(--espresso);
+  --muted: var(--cream);
+  --muted-foreground: color-mix(in srgb, var(--coffee) 78%, var(--espresso));
+  --accent: var(--caramel);
+  --accent-foreground: var(--espresso);
+  --destructive: #a8321f;
+  --border: color-mix(in srgb, var(--espresso) 12%, transparent);
+  --input: color-mix(in srgb, var(--espresso) 16%, transparent);
+  --ring: var(--caramel);
+
+  /* Glass & depth */
+  --glass-light: color-mix(in srgb, var(--milk) 62%, transparent);
+  --glass-light-border: color-mix(in srgb, var(--milk) 82%, transparent);
+  --glass-dark: color-mix(in srgb, var(--espresso-deep) 74%, transparent);
+  --glass-dark-border: color-mix(in srgb, var(--cream) 18%, transparent);
+  --glass-shadow: 0 24px 60px -34px color-mix(in srgb, var(--espresso-deep) 60%, transparent);
+  --lift-shadow: 0 36px 80px -32px color-mix(in srgb, var(--coffee) 65%, transparent);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --color-espresso: var(--espresso);
+  --color-espresso-deep: var(--espresso-deep);
+  --color-coffee: var(--coffee);
+  --color-caramel: var(--caramel);
+  --color-latte: var(--latte);
+  --color-cream: var(--cream);
+  --color-milk: var(--milk);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-glass: var(--glass-shadow);
+  --shadow-lift: var(--lift-shadow);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    line-height: 1.6;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  ::selection {
+    background: var(--caramel);
+    color: var(--espresso);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: var(--glass-light);
+    border: 1px solid var(--glass-light-border);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    box-shadow:
+      var(--glass-shadow),
+      inset 0 1px 0 color-mix(in srgb, var(--milk) 60%, transparent);
+  }
+
+  .glass-dark {
+    background-color: var(--glass-dark);
+    border: 1px solid var(--glass-dark-border);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow:
+      0 26px 60px -36px color-mix(in srgb, var(--espresso-deep) 85%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--cream) 12%, transparent);
+  }
+
+  .surface-dark {
+    background-color: var(--espresso);
+    background-image:
+      radial-gradient(
+        120% 90% at 12% 0%,
+        color-mix(in srgb, var(--coffee) 62%, var(--espresso)) 0%,
+        transparent 58%
+      ),
+      radial-gradient(
+        85% 80% at 92% 94%,
+        color-mix(in srgb, var(--coffee) 48%, transparent) 0%,
+        transparent 62%
+      );
+  }
+
+  .surface-offer {
+    background-color: var(--espresso);
+    background-image:
+      radial-gradient(
+        95% 115% at 82% 18%,
+        color-mix(in srgb, var(--caramel) 55%, var(--espresso)) 0%,
+        transparent 56%
+      ),
+      radial-gradient(
+        90% 100% at 4% 100%,
+        color-mix(in srgb, var(--coffee) 78%, var(--espresso)) 0%,
+        transparent 60%
+      );
+  }
+
+  .surface-cream {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(
+        65% 60% at 100% 0%,
+        color-mix(in srgb, var(--latte) 36%, transparent) 0%,
+        transparent 62%
+      ),
+      radial-gradient(
+        55% 50% at 0% 100%,
+        color-mix(in srgb, var(--latte) 28%, transparent) 0%,
+        transparent 62%
+      );
+  }
+
+  .surface-milk {
+    background-color: var(--milk);
+    background-image: radial-gradient(
+      60% 45% at 100% 0%,
+      color-mix(in srgb, var(--cream) 92%, transparent) 0%,
+      transparent 65%
+    );
+  }
+
+  .grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+  }
+
+  .coffee-bean {
+    position: absolute;
+    width: 26px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 32% 28%,
+      color-mix(in srgb, var(--caramel) 65%, var(--milk)) 0%,
+      var(--coffee) 45%,
+      var(--espresso) 100%
+    );
+    box-shadow:
+      inset -2px -3px 6px color-mix(in srgb, var(--espresso-deep) 70%, transparent),
+      0 10px 16px -8px color-mix(in srgb, var(--espresso-deep) 85%, transparent);
+  }
+
+  .coffee-bean::after {
+    content: '';
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    left: 50%;
+    width: 1.5px;
+    margin-left: -0.75px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--espresso-deep) 72%, transparent);
+    transform: rotate(14deg);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
